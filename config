@@ -1,4 +1,4 @@
 # Street Shaman (lite)
 theme = street-shaman
 custom-shader = /Users/crashy/.config/ghostty/shaders/street-shaman-lite.glsl
-custom-shader-animation = false
+custom-shader-animation = true

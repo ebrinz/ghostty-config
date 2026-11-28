@@ -60,7 +60,7 @@ Two shared rules keep it out of the way while typing:
 | **amber-splice** | Amber inclusion glow, breathing like light through resin | Splice run: blue-white charge races to the new spot, cyan strand decays behind it | Lab lights down: amber dims, splice pulse stops, alien strand idles | One splice pulse runs up the helix from the cursor's row |
 | **ghost-in-the-machine** | Breathing ecto aura | Ectoplasm wake, magenta glitch tear where it lands | Séance goes still: lattice freezes, rain and bursts stop | Snow Crash burst on the cursor's row |
 
-Static shaders are unchanged: they run with `custom-shader-animation = false`, so time-based trails and fades could not animate. Lite shaders also run with `custom-shader-animation = false` to save battery: their cursor and focus effects are still there, but they advance only when the terminal redraws (typing, output) and freeze when idle. `ghost-in-the-machine-nca` is also unchanged.
+Static shaders are unchanged: they run with `custom-shader-animation = false`, so time-based trails and fades could not animate. `ghost-in-the-machine-nca` is also unchanged.
 
 ## Power Tiers
 
@@ -69,12 +69,12 @@ Each theme has three shader variants to control GPU usage:
 | Tier | Description | GPU Cost |
 |------|-------------|----------|
 | `--full` | All effects, 60fps animation (default) | High |
-| `--lite` | 1-2 signature effects, reduced noise calls; no frame loop, so it moves only when the terminal redraws | Low |
+| `--lite` | 1-2 signature effects, reduced noise calls | Low |
 | `--static` | Vignette + CRT only, no animation | Near-zero |
 | `--no-shader` | Theme colors only, no shader | Zero |
 
 ```bash
-ghostty deep-drift --lite      # fewer effects, moves only on redraw
+ghostty deep-drift --lite      # reduced animation
 ghostty --static               # random theme, static shader
 ghostty --no-shader             # random theme, colors only
 ```
