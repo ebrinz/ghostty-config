@@ -5,7 +5,7 @@
 # Usage (via alias ghostty='~/.config/ghostty/ghostty-random.sh'):
 #   ghostty                        # random theme, full shader
 #   ghostty deep-drift             # specific theme, full shader
-#   ghostty deep-drift --lite      # specific theme, reduced animation
+#   ghostty deep-drift --lite      # specific theme, fewer effects, moves only on redraw
 #   ghostty deep-drift --static    # specific theme, no animation
 #   ghostty --lite                 # random theme, lite shader
 #   ghostty --no-shader            # random theme, theme colors only
@@ -90,10 +90,11 @@ case "$tier" in
         ;;
     lite)
         shader="${SHADERS_DIR}/${chosen}-lite.glsl"
-        animation="true"
+        animation="false"
         if [[ ! -f "$shader" ]]; then
             echo "No lite shader for ${chosen}, falling back to full." >&2
             shader="${SHADERS_DIR}/${chosen}.glsl"
+            animation="true"
         fi
         ;;
     static)
